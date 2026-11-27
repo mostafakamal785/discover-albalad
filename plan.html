@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خطتك للزيارة | اكتشف البلد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<table width="100%" class="head" cellpadding="8">
+<tr>
+<td width="20%" align="center"></td>
+<td width="60%" align="center">
+<p class="sitename">اكتشف البلد | Discover Al-Balad</p>
+<p class="slogan">سياحة مختصرة في جدة التاريخية</p>
+</td>
+<td width="20%" align="center"><img src="images/logo.png" width="120" alt="شعار الموقع"></td>
+</tr>
+</table>
+
+<table width="100%" class="menu" cellpadding="12">
+<tr>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="index.html">الرئيسية</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="history.html">تاريخ البلد</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="attractions.html">المعالم والأسواق</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="here" href="visit.html">خطط لزيارتك</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="reviews.html">التقييمات</a></td>
+</tr>
+</table>
+
+<table width="1100" align="center" cellpadding="10">
+<tr><td>
+<h1>خطتك لزيارة البلد</h1>
+<div id="plan"></div>
+<script>
+var p = JSON.parse(sessionStorage.getItem("albalad_plan") || "null");
+var out = document.getElementById("plan");
+if (!p) {
+  out.innerHTML = "<p class='note'>لم ترسل خطة بعد. <a href='visit.html'>رتّب رحلتك من هنا</a>.</p>";
+} else {
+  var esc = function (t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; };
+  var html = "<p class='note'>أهلًا <b>" + esc(p.nm) + "</b>، هذه خطة زيارتك. عدد الزوار: <b>" + esc(p.cnt) + "</b>، ووقت الزيارة: <b>" + esc(p.tm) + "</b>.</p>";
+  html += "<h2>مسار الجولة</h2><ol>";
+  var total = 0;
+  if (p.c2) { html += "<li>باب مكة: 15 دقيقة</li>"; total += 15; }
+  if (p.c4) { html += "<li>أسواق البلد: 90 دقيقة</li>"; total += 90; }
+  if (p.c3) { html += "<li>مسجد الشافعي: 20 دقيقة</li>"; total += 20; }
+  if (p.c1) { html += "<li>بيت نصيف: 45 دقيقة</li>"; total += 45; }
+  if (total == 0) {
+    html += "<li>لم تختر أي معلم، فنقترح عليك المسار الكامل: باب مكة، ثم الأسواق، ثم مسجد الشافعي، ثم بيت نصيف.</li>";
+    total = 170;
+  }
+  html += "</ol><h2>المدة التقريبية للجولة</h2><p><b>" + total + " دقيقة</b> تقريبًا.</p>";
+  var tip;
+  if (p.tm == "صباحًا") tip = "الجو ألطف صباحًا، لكن بعض المحلات تفتح متأخرة.";
+  else if (p.tm == "بعد العصر") tip = "أفضل وقت للأسواق، فالحركة فيها تنشط بعد العصر.";
+  else tip = "البلد جميل مساءً بإضاءته، فلا تنسَ التصوير.";
+  html += "<h2>نصيحة لوقت زيارتك</h2><p>" + tip + "</p>";
+  out.innerHTML = html;
+}
+</script>
+<p align="center"><a href="visit.html"><button class="btn">تعديل الخطة</button></a></p>
+</td></tr>
+</table>
+
+<br>
+<table width="100%" class="foot" cellpadding="10">
+<tr><td align="center">اكتشف البلد | Discover Al-Balad<br>
+<a href="index.html" style="color:#f0d9a0">الرئيسية</a> |
+<a href="history.html" style="color:#f0d9a0">تاريخ البلد</a> |
+<a href="attractions.html" style="color:#f0d9a0">المعالم والأسواق</a> |
+<a href="visit.html" style="color:#f0d9a0">خطط لزيارتك</a> |
+<a href="reviews.html" style="color:#f0d9a0">التقييمات</a></td></tr>
+</table>
+</body>
+</html>

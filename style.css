@@ -1,0 +1,187 @@
+body {
+  background-color: #f6efe2;
+  color: #3a2b1c;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 20px;
+  margin: 0;
+  padding: 0;
+}
+
+.head {
+  background-color: #2f5d50;
+  color: #ffffff;
+  padding: 14px;
+  text-align: center;
+}
+.sitename {
+  font-size: 44px;
+  font-weight: bold;
+  color: #f0d9a0;
+  margin: 0;
+}
+.slogan {
+  font-size: 21px;
+  color: #ffffff;
+  margin: 6px;
+}
+
+.menu {
+  background-color: #1f4237;
+  text-align: center;
+  padding: 14px;
+  border-bottom-style: solid;
+  border-bottom-width: 4px;
+  border-bottom-color: #c9a45c;
+}
+.m {
+  color: #ffffff;
+  font-size: 22px;
+  text-decoration: none;
+  font-weight: bold;
+}
+.here {
+  color: #f0d9a0;
+  font-size: 22px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+h1, h2, h3 {
+  color: #2f5d50;
+  font-family: Tahoma, Arial, sans-serif;
+}
+h1 {
+  font-size: 40px;
+  text-align: center;
+}
+h2 {
+  font-size: 32px;
+  border-bottom-style: solid;
+  border-bottom-width: 3px;
+  border-bottom-color: #c9a45c;
+  padding: 8px;
+}
+h3 {
+  font-size: 27px;
+  color: #765d46;
+  margin: 10px;
+}
+
+p {
+  line-height: 190%;
+  text-align: justify;
+  font-size: 21px;
+}
+
+a {
+  color: #2f5d50;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.pic {
+  background-color: #ffffff;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #c9a45c;
+  padding: 8px;
+  border-radius: 4px;
+}
+.hero {
+  border-style: solid;
+  border-width: 0px;
+  border-bottom-style: solid;
+  border-bottom-width: 6px;
+  border-bottom-color: #c9a45c;
+}
+
+.card {
+  background-color: #ffffff;
+  border-style: solid;
+  border-width: 1px;
+  border-color: #dccfb4;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+.note {
+  background-color: #eae0cd;
+  border-style: dashed;
+  border-width: 2px;
+  border-color: #c9a45c;
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.btn {
+  background-color: #2f5d50;
+  color: #ffffff;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  border-style: none;
+  border-radius: 8px;
+  padding: 11px 28px;
+}
+.btn2 {
+  background-color: #c9a45c;
+  color: #3a2b1c;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+  border-style: none;
+  border-radius: 8px;
+  padding: 11px 28px;
+}
+
+th {
+  background-color: #2f5d50;
+  color: #ffffff;
+  padding: 10px;
+  font-size: 20px;
+}
+td {
+  padding: 10px;
+  font-size: 20px;
+}
+
+input, textarea, select {
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 20px;
+  border-style: solid;
+  border-width: 2px;
+  border-color: #c9a45c;
+  border-radius: 6px;
+  padding: 7px;
+  background-color: #fffdf8;
+}
+
+li {
+  line-height: 190%;
+  font-size: 21px;
+}
+dt {
+  font-weight: bold;
+  color: #765d46;
+  font-size: 23px;
+}
+dd {
+  line-height: 190%;
+  font-size: 21px;
+  margin-bottom: 14px;
+}
+
+.foot {
+  background-color: #2f5d50;
+  color: #ffffff;
+  text-align: center;
+  padding: 18px;
+  font-size: 18px;
+  border-top-style: solid;
+  border-top-width: 4px;
+  border-top-color: #c9a45c;
+}
+.small {
+  font-size: 17px;
+  color: #765d46;
+}

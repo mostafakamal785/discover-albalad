@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>خطط لزيارتك | اكتشف البلد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<table width="100%" class="head" cellpadding="8">
+<tr>
+<td width="20%" align="center"></td>
+<td width="60%" align="center">
+<p class="sitename">اكتشف البلد | Discover Al-Balad</p>
+<p class="slogan">سياحة مختصرة في جدة التاريخية</p>
+</td>
+<td width="20%" align="center"><img src="images/logo.png" width="120" alt="شعار الموقع"></td>
+</tr>
+</table>
+
+<table width="100%" class="menu" cellpadding="12">
+<tr>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="index.html">الرئيسية</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="history.html">تاريخ البلد</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="attractions.html">المعالم والأسواق</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="here" href="visit.html">خطط لزيارتك</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="reviews.html">التقييمات</a></td>
+</tr>
+</table>
+
+<table width="1100" align="center" cellpadding="10">
+<tr><td>
+<h1>خطط لزيارتك</h1>
+<p>اختر المعالم التي تريد زيارتها وأرسل خطتك. وتجد أدناه المدة التقريبية لكل معلم لتقدّر وقت جولتك.</p>
+
+<h2>المدة التقريبية لكل معلم</h2>
+<p class="small">المدد تقديرية للمساعدة في التخطيط وقد تختلف حسب الزحام.</p>
+<table width="100%" border="1" cellpadding="8" bordercolor="#c9a45c">
+<tr><th>المعلم</th><th>المدة التقريبية</th><th>نصيحة</th></tr>
+<tr><td>بيت نصيف</td><td>45 دقيقة</td><td>صوّر الرواشين من الأسفل</td></tr>
+<tr><td>باب مكة</td><td>15 دقيقة</td><td>ابدأ منه جولتك</td></tr>
+<tr><td>مسجد الشافعي</td><td>20 دقيقة</td><td>التزم بآداب المسجد</td></tr>
+<tr><td>أسواق البلد</td><td>ساعة ونصف</td><td>الأفضل بعد العصر</td></tr>
+</table>
+
+<h2>مسار مقترح</h2>
+<ol>
+<li>البداية من باب مكة.</li>
+<li>التجول في أسواق البلد.</li>
+<li>زيارة مسجد الشافعي.</li>
+<li>الختام ببيت نصيف.</li>
+</ol>
+
+<h2>أرسل خطة زيارتك</h2>
+<form action="plan.html" method="get" onsubmit="return savePlan(this)">
+<table width="100%" cellpadding="8" class="card">
+<tr><td width="30%"><label for="nm">الاسم:</label></td>
+<td><input type="text" id="nm" name="nm" size="30" placeholder="اكتب اسمك" required></td></tr>
+<tr><td><label for="em">البريد الإلكتروني:</label></td>
+<td><input type="email" id="em" name="em" size="30" placeholder="name@example.com" required></td></tr>
+<tr><td><label for="cnt">عدد الزوار:</label></td>
+<td><input type="number" id="cnt" name="cnt" value="1" required></td></tr>
+<tr><td>المعالم التي أريد زيارتها:</td>
+<td>
+<input type="checkbox" id="c1" name="c1" value="بيت نصيف"> <label for="c1">بيت نصيف</label><br>
+<input type="checkbox" id="c2" name="c2" value="باب مكة"> <label for="c2">باب مكة</label><br>
+<input type="checkbox" id="c3" name="c3" value="مسجد الشافعي"> <label for="c3">مسجد الشافعي</label><br>
+<input type="checkbox" id="c4" name="c4" value="أسواق البلد"> <label for="c4">أسواق البلد</label>
+</td></tr>
+<tr><td><label for="tm">وقت الزيارة:</label></td>
+<td><select id="tm" name="tm">
+<option value="صباحًا">صباحًا</option>
+<option value="بعد العصر">بعد العصر</option>
+<option value="مساءً">مساءً</option>
+</select></td></tr>
+<tr><td colspan="2" align="center">
+<input class="btn" type="submit" value="إرسال الخطة">
+<input class="btn2" type="reset" value="مسح"></td></tr>
+</table>
+</form>
+</td></tr>
+</table>
+
+<br>
+<table width="100%" class="foot" cellpadding="10">
+<tr><td align="center">اكتشف البلد | Discover Al-Balad<br>
+<a href="index.html" style="color:#f0d9a0">الرئيسية</a> |
+<a href="history.html" style="color:#f0d9a0">تاريخ البلد</a> |
+<a href="attractions.html" style="color:#f0d9a0">المعالم والأسواق</a> |
+<a href="visit.html" style="color:#f0d9a0">خطط لزيارتك</a> |
+<a href="reviews.html" style="color:#f0d9a0">التقييمات</a></td></tr>
+</table>
+<script>
+function savePlan(f) {
+  if (!confirm("هل تريد إرسال خطتك؟")) return false;
+  var plan = { nm: f.nm.value, cnt: f.cnt.value, tm: f.tm.value,
+    c1: f.c1.checked, c2: f.c2.checked, c3: f.c3.checked, c4: f.c4.checked };
+  sessionStorage.setItem("albalad_plan", JSON.stringify(plan));
+  location.href = "plan.html";
+  return false;
+}
+</script>
+</body>
+</html>

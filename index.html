@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الرئيسية | اكتشف البلد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<table width="100%" class="head" cellpadding="8">
+<tr>
+<td width="20%" align="center"></td>
+<td width="60%" align="center">
+<p class="sitename">اكتشف البلد | Discover Al-Balad</p>
+<p class="slogan">سياحة مختصرة في جدة التاريخية</p>
+</td>
+<td width="20%" align="center"><img src="images/logo.png" width="120" alt="شعار الموقع"></td>
+</tr>
+</table>
+
+<table width="100%" class="menu" cellpadding="12">
+<tr>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="here" href="index.html">الرئيسية</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="history.html">تاريخ البلد</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="attractions.html">المعالم والأسواق</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="visit.html">خطط لزيارتك</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="reviews.html">التقييمات</a></td>
+</tr>
+</table>
+
+<table width="100%" cellpadding="0" cellspacing="0">
+<tr><td align="center"><img class="hero" src="images/hero.jpg" width="100%" alt="بيوت جدة التاريخية بالرواشين الخشبية"></td></tr>
+</table>
+
+<table width="1100" align="center" cellpadding="10">
+<tr><td>
+<h1>مرحبًا بك في جدة التاريخية</h1>
+<p>«البلد» هو القلب القديم لمدينة جدة، وبوابة الحرمين الشريفين منذ مئات السنين. بيوته من الحجر المنقبي والخشب، وأزقته الضيقة وأسواقه العتيقة ما زالت تحكي قصة المدينة. وقد سُجّلت جدة التاريخية في قائمة التراث العالمي لليونسكو عام 2014م.</p>
+<p><b>هدف الموقع:</b> أن يعرّف الزائر بتاريخ البلد وأبرز معالمه وأسواقه، ويساعده على تخطيط زيارته، ويتيح له أن يشاركنا تقييمه وتجربته.</p>
+<p align="center"><a href="history.html"><button class="btn" onclick="alert('جولة ممتعة! نبدأ من تاريخ البلد')">ابدأ الاستكشاف</button></a></p>
+
+<div id="welcome"></div>
+<script>
+var box = document.getElementById("welcome");
+function showWelcome() {
+  var v = localStorage.getItem("albalad_visitor");
+  if (v) {
+    box.innerHTML = "<p class='note' align='center'>أهلًا بك يا <b></b> في اكتشف البلد، نتمنى لك جولة ممتعة. <a href='#' onclick='localStorage.removeItem(\"albalad_visitor\"); showWelcome(); return false'>تغيير الاسم</a></p>";
+    box.querySelector("b").textContent = v;
+  } else {
+    box.innerHTML = "<form onsubmit='localStorage.setItem(\"albalad_visitor\", this.visitor.value); showWelcome(); return false'><p class='note' align='center'><label for='visitor'>ما اسمك؟ نرحّب بك به كلما عدت إلى الرئيسية: </label><input type='text' id='visitor' name='visitor' size='20' placeholder='اكتب اسمك' required> <input class='btn' type='submit' value='رحّب بي'></p></form>";
+  }
+}
+showWelcome();
+</script>
+
+<h2>ماذا ستجد في الموقع؟</h2>
+<table width="100%" cellpadding="10" cellspacing="10">
+<tr>
+<td class="card" width="33%"><h3>تاريخ البلد</h3><p>كيف نشأت جدة وكيف كان السور وأبوابه.</p><a href="history.html">اقرأ المزيد</a></td>
+<td class="card" width="33%"><h3>المعالم والأسواق</h3><p>بيت نصيف وباب مكة ومسجد الشافعي وأسواق البلد.</p><a href="attractions.html">شاهد المعالم</a></td>
+<td class="card" width="33%"><h3>خطط لزيارتك</h3><p>اختر ما تحب زيارته وتعرّف على مدة الجولة.</p><a href="visit.html">رتّب رحلتك</a></td>
+</tr>
+</table>
+</td></tr>
+</table>
+
+<br>
+<table width="100%" class="foot" cellpadding="10">
+<tr><td align="center">اكتشف البلد | Discover Al-Balad<br>
+<a href="index.html" style="color:#f0d9a0">الرئيسية</a> |
+<a href="history.html" style="color:#f0d9a0">تاريخ البلد</a> |
+<a href="attractions.html" style="color:#f0d9a0">المعالم والأسواق</a> |
+<a href="visit.html" style="color:#f0d9a0">خطط لزيارتك</a> |
+<a href="reviews.html" style="color:#f0d9a0">التقييمات</a></td></tr>
+</table>
+</body>
+</html>

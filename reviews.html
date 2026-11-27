@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>التقييمات | اكتشف البلد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<table width="100%" class="head" cellpadding="8">
+<tr>
+<td width="20%" align="center"></td>
+<td width="60%" align="center">
+<p class="sitename">اكتشف البلد | Discover Al-Balad</p>
+<p class="slogan">سياحة مختصرة في جدة التاريخية</p>
+</td>
+<td width="20%" align="center"><img src="images/logo.png" width="120" alt="شعار الموقع"></td>
+</tr>
+</table>
+
+<table width="100%" class="menu" cellpadding="12">
+<tr>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="index.html">الرئيسية</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="history.html">تاريخ البلد</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="attractions.html">المعالم والأسواق</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="m" href="visit.html">خطط لزيارتك</a></td>
+<td align="center" onmouseover="this.style.backgroundColor='#2f5d50'" onmouseout="this.style.backgroundColor='#1f4237'"><a class="here" href="reviews.html">التقييمات</a></td>
+</tr>
+</table>
+
+<table width="1100" align="center" cellpadding="10">
+<tr><td>
+<h1>شارك تجربتك</h1>
+<p>رأيك يهمنا. اكتب تقييمك لزيارة البلد وسنسعد بقراءته.</p>
+<form id="rf" action="reviews.html" method="get" onsubmit="return saveReview(this)">
+<table width="100%" cellpadding="8" class="card">
+<tr><td width="30%"><label for="rn">الاسم:</label></td>
+<td><input type="text" id="rn" name="rn" size="30" placeholder="اكتب اسمك" required></td></tr>
+<tr><td>التقييم:</td>
+<td>
+<input type="radio" id="s5" name="rate" value="5" required> <label for="s5">5 &mdash; ممتاز</label><br>
+<input type="radio" id="s4" name="rate" value="4"> <label for="s4">4 &mdash; جيد جدًا</label><br>
+<input type="radio" id="s3" name="rate" value="3"> <label for="s3">3 &mdash; جيد</label><br>
+<input type="radio" id="s2" name="rate" value="2"> <label for="s2">2 &mdash; مقبول</label><br>
+<input type="radio" id="s1" name="rate" value="1"> <label for="s1">1 &mdash; ضعيف</label>
+</td></tr>
+<tr><td><label for="fav">أكثر ما أعجبني:</label></td>
+<td><select id="fav" name="fav">
+<option value="بيت نصيف">بيت نصيف</option>
+<option value="باب مكة">باب مكة</option>
+<option value="مسجد الشافعي">مسجد الشافعي</option>
+<option value="أسواق البلد">أسواق البلد</option>
+</select></td></tr>
+<tr><td><label for="cm">تعليقك:</label></td>
+<td><textarea id="cm" name="cm" rows="5" cols="40" placeholder="اكتب رأيك في الزيارة" required></textarea></td></tr>
+<tr><td colspan="2" align="center">
+<input class="btn" type="submit" value="إرسال التقييم">
+<input class="btn2" type="reset" value="مسح"></td></tr>
+</table>
+</form>
+
+<h2>تقييمات الزوار</h2>
+<p class="small">تُحفظ تقييماتك في متصفحك فقط، وتظهر معها تقييمات تجريبية للعرض.</p>
+<p id="msg" class="note" align="center" style="display:none"></p>
+<table width="100%" cellpadding="10" cellspacing="10" id="list"></table>
+<script>
+var samples = [
+  { name: "زائرة من الرياض", rate: 5, fav: "بيت نصيف", comment: "الرواشين جميلة جدًا، والمكان يستحق الزيارة." },
+  { name: "زائر من المدينة", rate: 4, fav: "أسواق البلد", comment: "الأسواق ممتعة بعد العصر، لكن الزحام كثير في الإجازات." },
+  { name: "عائلة من الدمام", rate: 5, fav: "باب مكة", comment: "بدأنا الجولة من باب مكة كما في الموقع، وكانت خطة مريحة." }
+];
+function esc(t) { var d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+function loadReviews() { return JSON.parse(localStorage.getItem("albalad_reviews") || "[]"); }
+function showReviews() {
+  var all = loadReviews().concat(samples);
+  var html = "";
+  for (var i = 0; i < all.length; i++) {
+    var r = all[i];
+    html += "<tr><td class='card'><h3>" + esc(r.name) + "</h3><p>التقييم: " + esc(String(r.rate)) +
+      " من 5 &mdash; أكثر ما أعجبه: " + esc(r.fav) + "<br>" + esc(r.comment) + "</p></td></tr>";
+  }
+  document.getElementById("list").innerHTML = html;
+}
+function saveReview(f) {
+  if (!confirm("هل تريد إرسال تقييمك؟")) return false;
+  var list = loadReviews();
+  list.unshift({ name: f.rn.value, rate: f.querySelector("input[name=rate]:checked").value, fav: f.fav.value, comment: f.cm.value });
+  localStorage.setItem("albalad_reviews", JSON.stringify(list));
+  var m = document.getElementById("msg");
+  m.textContent = "شكرًا لك يا " + f.rn.value + "، تم حفظ تقييمك.";
+  m.style.display = "block";
+  f.reset();
+  showReviews();
+  return false;
+}
+showReviews();
+</script>
+</td></tr>
+</table>
+
+<br>
+<table width="100%" class="foot" cellpadding="10">
+<tr><td align="center">اكتشف البلد | Discover Al-Balad<br>
+<a href="index.html" style="color:#f0d9a0">الرئيسية</a> |
+<a href="history.html" style="color:#f0d9a0">تاريخ البلد</a> |
+<a href="attractions.html" style="color:#f0d9a0">المعالم والأسواق</a> |
+<a href="visit.html" style="color:#f0d9a0">خطط لزيارتك</a> |
+<a href="reviews.html" style="color:#f0d9a0">التقييمات</a></td></tr>
+</table>
+</body>
+</html>
